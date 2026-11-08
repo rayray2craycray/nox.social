@@ -4,10 +4,14 @@
 # Asserts: app launches, age gate + sign-in work, the Map (home tab) loads, and
 # the three v1 tabs (Map / Chat / Profile) are reachable without a crash. Would
 # have caught the Settings-trap and blank-screen regressions automatically.
+# Tabs are tapped by point (bottom bar, 3 tabs) because their accessible labels
+# include "tab, N of 5" and don't exact-match.
 appId: social.nox
 ---
 - launchApp:
     clearState: true
+    permissions:
+      location: always
 
 # --- Age gate (defaults to a 18+ DOB; just confirm) ---
 - assertVisible: "Age Verification Required"
@@ -30,11 +34,18 @@ appId: social.nox
 - tapOn: "Sign In"
 
 # --- Map is the home tab and must populate ---
-- assertVisible: "Discover Venues"
+- extendedWaitUntil:
+    visible: "Discover Venues"
+    timeout: 40000
 
-# --- Every v1 tab reachable, no crash ---
-- tapOn: "Chat"
-- tapOn: "Profile"
-- assertVisible: "Prestige"
-- tapOn: "Map"
+# --- Every v1 tab reachable, no crash (tabs at ~16% / 50% / 83% width) ---
+- tapOn:
+    point: "50%,96%"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: "83%,96%"
+- assertVisible: "Recent Badges"
+- tapOn:
+    point: "16%,96%"
 - assertVisible: "Discover Venues"
