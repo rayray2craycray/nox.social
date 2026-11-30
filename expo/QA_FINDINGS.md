@@ -87,3 +87,24 @@ now returns friendly message (backend deployed + frontend in next build).
 **App health:** solid across map, venue sheet, venue details, chat, profile,
 settings. No crashes, no broken layouts, no dead-ends found. The frontend fix
 needs **Build 112** to reach TestFlight.
+
+### Run 2026-11-29 (run 3) — deep core-loop sweep (j6 check-in, j7 events)
+
+**✅ Check-in geofencing works (core mechanic).** Tapping "Check In to Join"
+while far from the venue correctly blocks with great copy: *"Get closer to check
+in — You need to be at [venue] to check in. Check-ins are how you climb tiers —
+actually showing up is the whole point."* Venue sheet renders clean.
+
+**✅ Event detail + Get Tickets works.** Midnight Mirage (Dec 2, reseeded event)
+shows hero photo, date/time, description, genre tag, and a "Get Tickets" button
+with "Opens the venue's ticket page" — correct redirect model (no in-app
+purchase). Event calendar + bookmark icon present.
+
+**🟡 Polish — empty "Tickets" heading on event detail.** The event page shows a
+"Tickets" section heading with empty space under it (no in-app tiers in the
+redirect model), then the "Get Tickets" button pinned at the bottom. Slightly
+awkward — consider hiding the "Tickets" heading when there are no tiers.
+
+**⚙️ Test-flow (not app bugs):** j7 back-navigation after the event modal didn't
+land on profile for the My Night leg (My Night already verified populated in a
+prior pass).

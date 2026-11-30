@@ -242,8 +242,10 @@ export default function EventDetailScreen() {
             </>
           )}
 
-          {/* Ticket Tiers */}
-          <Text style={styles.sectionTitle}>Tickets</Text>
+          {/* Ticket Tiers — only when there are in-app tiers. Under the redirect
+              model there usually aren't, so the heading is hidden to avoid an
+              empty "Tickets" section above the "Get Tickets" button. */}
+          {ticketTiers.length > 0 && <Text style={styles.sectionTitle}>Tickets</Text>}
 
           {ticketTiers.map((tier) => {
             const available = isTierAvailable(tier);

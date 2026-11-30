@@ -1,0 +1,38 @@
+# PERSONA: planner — browses the event calendar, opens an event, checks tickets +
+# their saved My Night list (reseeded events).
+appId: social.nox
+---
+- launchApp: { clearState: true, permissions: { location: always } }
+- assertVisible: "Age Verification Required"
+- tapOn: { text: "Verify Age" }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 6000, optional: true }
+- tapOn: { text: "Verify Age", optional: true }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 12000 }
+- tapOn: { id: "signin-email" }
+- inputText: "appreview@nox.social"
+- tapOn: { id: "signin-password" }
+- inputText: "NoxReview2026!"
+- hideKeyboard
+- tapOn: { text: "Sign In" }
+- extendedWaitUntil: { visible: "Discover Venues", timeout: 40000 }
+- tapOn: { point: "83%,96%" }              # Profile
+- extendedWaitUntil: { visible: "Recent Badges", timeout: 10000 }
+# Event Calendar quick link (scroll it into view first)
+- scrollUntilVisible: { element: "Event Calendar", direction: DOWN, timeout: 8000 }
+- tapOn: { text: "Event Calendar" }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 01-event-calendar
+- tapOn: { point: "50%,45%" }              # open an event
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 02-event-detail
+- scrollUntilVisible: { element: "Get Tickets", direction: DOWN, timeout: 5000, optional: true }
+- takeScreenshot: 03-event-tickets
+- back
+- back
+# My Night (saved events)
+- tapOn: { point: "83%,96%" }
+- extendedWaitUntil: { visible: "Recent Badges", timeout: 10000 }
+- scrollUntilVisible: { element: "My Night", direction: DOWN, timeout: 8000 }
+- tapOn: { text: "My Night" }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 04-my-night

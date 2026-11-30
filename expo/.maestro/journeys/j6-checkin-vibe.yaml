@@ -1,0 +1,30 @@
+# PERSONA: someone out at night — opens a venue, tries to check in, reads the vibe.
+# Exercises THE core-loop interaction (check-in) + vibe voting.
+appId: social.nox
+---
+- launchApp: { clearState: true, permissions: { location: always } }
+- assertVisible: "Age Verification Required"
+- tapOn: { text: "Verify Age" }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 6000, optional: true }
+- tapOn: { text: "Verify Age", optional: true }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 12000 }
+- tapOn: { id: "signin-email" }
+- inputText: "appreview@nox.social"
+- tapOn: { id: "signin-password" }
+- inputText: "NoxReview2026!"
+- hideKeyboard
+- tapOn: { text: "Sign In" }
+- extendedWaitUntil: { visible: "Discover Venues", timeout: 40000 }
+- tapOn: { id: "view-mode-toggle" }
+- waitForAnimationToEnd: { timeout: 2500 }
+- tapOn: { point: "50%,30%" }              # open first venue
+- waitForAnimationToEnd: { timeout: 2500 }
+- takeScreenshot: 01-venue-sheet
+# try to check in (we're far from the venue → should prompt, not silently fail)
+- tapOn: { text: "Check In to Join", optional: true }
+- waitForAnimationToEnd: { timeout: 3500 }
+- takeScreenshot: 02-checkin-result
+# dismiss any alert
+- tapOn: { text: "OK", optional: true }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: 03-after-checkin
