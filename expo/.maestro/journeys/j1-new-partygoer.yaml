@@ -12,7 +12,7 @@ appId: social.nox
 - tapOn: { text: "Don.t have an account. Sign Up" }
 - waitForAnimationToEnd: { timeout: 2500 }
 - takeScreenshot: 02-signup-form
-- tapOn: { point: "50%,20%" }          # Display Name field (first)
+- tapOn: { text: "John Doe" }
 - inputText: "Jordan Tester"
 - tapOn: { text: "your@email.com", optional: true }
 - inputText: "qa-newuser-${Math.floor(Math.random()*1000000)}@nox.smoke"

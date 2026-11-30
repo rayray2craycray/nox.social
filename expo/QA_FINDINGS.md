@@ -51,3 +51,27 @@ No app issues in that flow.
 login failure — re-run needed after the 15-min window clears to validate the
 fix and finish exploring j3/j4/j5.
 
+### Run 2026-11-29 (run 2) — fix verification + full exploration
+
+**✅ VERIFIED — rate-limit JSON crash is FIXED.** j5 tripped the rate limit (5th
+journey, cumulative traffic) and the app now shows a clean *"Too many requests
+from this IP. Please try again in a few minutes."* instead of the old
+*"JSON Parse error: Unexpected character: T"*. Confirmed live on the new build.
+
+**Journeys passed:** j1 (signup form), j2 (core loop: map→venue list→sheet→
+details ✓), j3 (social/chat ✓). App healthy across all explored surfaces.
+
+**🟢 Observations (not bugs):**
+- Profile screen is well-structured: Quick Links (Challenges / Event Calendar /
+  My Night), Quick Actions (Register Business / Account Settings), clean
+  "No suggestions" empty state.
+- Sign-up: iOS "Automatic Strong Password" autofill takes over the password
+  fields on the sim. Normal iOS behavior; real users get a system-generated
+  strong password offer. Not a bug — note for real-device signup testing.
+
+**⚙️ Test infra (fixed, not app bugs):** j1 Display Name field needed the
+placeholder selector (was a point-tap miss); j4/j5 `scrollUntilVisible(100%)`
+on "Account Settings" is flaky even though the element is fully visible —
+switched to `tapOn` (auto-scrolls). Rate limit caps ~4 journeys per 15-min
+window from one IP; space runs out or the 5th will hit the (now-graceful) limit.
+

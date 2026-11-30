@@ -16,7 +16,6 @@ appId: social.nox
 - extendedWaitUntil: { visible: "Discover Venues", timeout: 40000 }
 - tapOn: { point: "83%,96%" }           # Profile
 - extendedWaitUntil: { visible: "Recent Badges", timeout: 10000 }
-- scrollUntilVisible: { element: "Account Settings", direction: DOWN, timeout: 8000 }
 - tapOn: { text: "Account Settings" }
 - extendedWaitUntil: { visible: "Settings", timeout: 8000 }
 - takeScreenshot: 01-settings-top
