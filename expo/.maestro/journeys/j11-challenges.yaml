@@ -1,0 +1,24 @@
+# PERSONA: gamification-seeker — opens Challenges.
+appId: social.nox
+---
+- launchApp: { clearState: true, permissions: { location: always } }
+- assertVisible: "Age Verification Required"
+- tapOn: { text: "Verify Age" }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 6000, optional: true }
+- tapOn: { text: "Verify Age", optional: true }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 12000 }
+- tapOn: { id: "signin-email" }
+- inputText: "appreview@nox.social"
+- tapOn: { id: "signin-password" }
+- inputText: "NoxReview2026!"
+- hideKeyboard
+- tapOn: { text: "Sign In" }
+- extendedWaitUntil: { visible: "Discover Venues", timeout: 40000 }
+- tapOn: { point: "83%,96%" }
+- extendedWaitUntil: { visible: "Recent Badges", timeout: 10000 }
+- scrollUntilVisible: { element: "View Challenges", direction: DOWN, timeout: 8000 }
+- tapOn: { text: "View Challenges" }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 01-challenges
+- scroll
+- takeScreenshot: 02-challenges-more
