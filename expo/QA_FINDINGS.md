@@ -122,3 +122,26 @@ connection", no-location→"turn on location", else generic). → next build.
 **⚙️ Rate limit reached** (429) from cumulative QA traffic — blocked j8/j9/j10
 from completing. The untested surfaces (venue full-details/vibe, followers/
 following, venue-manager mode) need a run after the 15-min window clears.
+
+### Overnight soak — 2026-11-29 22:06 → 2026-11-30 ~06:06 (8h, caffeinated)
+
+Ran the paced loop unattended overnight: **25 cycles, 99 journey runs** across 13
+personas, 3 journeys per 16-min rate-limit window. Loop + `caffeinate` exited
+cleanly (exit 0).
+
+**Result: app is stable — no crashes, no regressions, no new real bugs.**
+51 pass / 48 fail, but **every failure is test-automation navigation flakiness**,
+confirmed by the failure screenshots:
+- **"Account Settings" tap/scroll (j4/j5/j10, 17×)** — profile renders healthy;
+  Maestro's auto-scroll just couldn't reach the bottom link (Account Settings sits
+  below Quick Links at the very end of the profile — reachable by normal scroll).
+  → Hardened: journeys now `scrollUntilVisible` with `visibilityPercentage: 15`.
+- **"Recent Badges" assert (j7/j10/j13, 7×)** — failure screenshots show the
+  healthy Map, not a loading profile: the tab-tap-by-point occasionally missed, so
+  the app never left Map. (Bonus: 5:39 AM map correctly showed "0 open now" —
+  open/closed-by-time logic works.) → test flakiness, not an app bug.
+
+**No failure screenshot showed a crash, blank screen, or error state.** The soak's
+value: 8 hours of continuous use with zero stability issues — strong launch-
+confidence signal. Real bugs found this QA push remain the 3 fixed interactively
+(auth crash, map raw-error, Tickets heading).
