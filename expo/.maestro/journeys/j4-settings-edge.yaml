@@ -1,0 +1,30 @@
+# PERSONA: tinkerer — settings, toggles, account-type switch, back navigation.
+appId: social.nox
+---
+- launchApp: { clearState: true, permissions: { location: always } }
+- assertVisible: "Age Verification Required"
+- tapOn: { text: "Verify Age" }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 6000, optional: true }
+- tapOn: { text: "Verify Age", optional: true }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 12000 }
+- tapOn: { id: "signin-email" }
+- inputText: "appreview@nox.social"
+- tapOn: { id: "signin-password" }
+- inputText: "NoxReview2026!"
+- hideKeyboard
+- tapOn: { text: "Sign In" }
+- extendedWaitUntil: { visible: "Discover Venues", timeout: 40000 }
+- tapOn: { point: "83%,96%" }           # Profile
+- extendedWaitUntil: { visible: "Recent Badges", timeout: 10000 }
+- scrollUntilVisible: { element: "Account Settings", direction: DOWN, timeout: 8000 }
+- tapOn: { text: "Account Settings" }
+- extendedWaitUntil: { visible: "Settings", timeout: 8000 }
+- takeScreenshot: 01-settings-top
+- scrollUntilVisible: { element: "Privacy", direction: DOWN, timeout: 6000, optional: true }
+- takeScreenshot: 02-settings-mid
+- scrollUntilVisible: { element: "Log Out", direction: DOWN, timeout: 8000, optional: true }
+- takeScreenshot: 03-settings-bottom
+- tapOn: { point: "10%,9%" }            # back button (the trap-fix check)
+- waitForAnimationToEnd: { timeout: 3000 }
+- assertVisible: "Recent Badges"        # confirms we escaped Settings
+- takeScreenshot: 04-back-to-profile

@@ -1,0 +1,30 @@
+# PERSONA: brand-new party-goer. Fresh signup → first-run → explore the map.
+# Tests the make-or-break first impression.
+appId: social.nox
+---
+- launchApp: { clearState: true, permissions: { location: always } }
+- assertVisible: "Age Verification Required"
+- tapOn: { text: "Verify Age" }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 6000, optional: true }
+- tapOn: { text: "Verify Age", optional: true }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 12000 }
+- takeScreenshot: 01-signin
+- tapOn: { text: "Don.t have an account. Sign Up" }
+- waitForAnimationToEnd: { timeout: 2500 }
+- takeScreenshot: 02-signup-form
+- tapOn: { point: "50%,20%" }          # Display Name field (first)
+- inputText: "Jordan Tester"
+- tapOn: { text: "your@email.com", optional: true }
+- inputText: "qa-newuser-${Math.floor(Math.random()*1000000)}@nox.smoke"
+- hideKeyboard
+- scrollUntilVisible: { element: "At least 8 characters", direction: DOWN, timeout: 6000, optional: true }
+- tapOn: { text: "At least 8 characters", optional: true }
+- inputText: "TestPass1234"
+- tapOn: { text: "Re-enter password", optional: true }
+- inputText: "TestPass1234"
+- hideKeyboard
+- takeScreenshot: 03-signup-filled
+- tapOn: { text: "Sign Up", optional: true }
+- tapOn: { text: "Create Account", optional: true }
+- waitForAnimationToEnd: { timeout: 6000 }
+- takeScreenshot: 04-after-signup

@@ -153,7 +153,10 @@ if (process.env.NODE_ENV === 'development') {
 const limiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000, // 15 minutes
   max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
-  message: 'Too many requests from this IP, please try again later.',
+  // JSON object (not a bare string) so clients that JSON.parse the body never
+  // choke on a plain-text "Too many requests" response — that caused the app's
+  // "JSON Parse error: Unexpected character: T" on the sign-in screen.
+  message: { success: false, error: 'Too many requests from this IP. Please try again in a few minutes.' },
   standardHeaders: true,
   legacyHeaders: false,
 });

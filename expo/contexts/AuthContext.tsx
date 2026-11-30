@@ -9,6 +9,27 @@ import { Alert, Platform } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { apiClient } from '@/services/api';
 
+/**
+ * Safely parse an auth response body. Rate limiters, gateways, and proxies can
+ * return plain text (e.g. "Too many requests…") or HTML, which response.json()
+ * chokes on — that surfaced as "JSON Parse error: Unexpected character: T" on
+ * the sign-in screen. This returns a usable object no matter what came back.
+ */
+async function parseAuthResponse(response: Response): Promise<any> {
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    const friendly =
+      response.status === 429
+        ? 'Too many attempts. Please wait a minute and try again.'
+        : response.status >= 500
+        ? 'The server is busy right now. Please try again in a moment.'
+        : 'Something went wrong. Please try again.';
+    return { success: false, error: friendly };
+  }
+}
+
 interface User {
   id: string;
   email: string;
@@ -268,7 +289,7 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      const result = await parseAuthResponse(response);
 
       if (!response.ok || !result.success) {
         throw new Error(result.message || result.error || 'Sign up failed');
@@ -338,7 +359,7 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
       });
 
       console.log('[Auth] Sign in response status:', response.status);
-      const result = await response.json();
+      const result = await parseAuthResponse(response);
       // Never log the raw response — it carries the access token. Log status only.
       console.log('[Auth] Sign in ok:', result.success === true);
 
