@@ -75,3 +75,15 @@ on "Account Settings" is flaky even though the element is fully visible —
 switched to `tapOn` (auto-scrolls). Rate limit caps ~4 journeys per 15-min
 window from one IP; space runs out or the 5th will hit the (now-graceful) limit.
 
+**🟡 Minor — stale demo chat activity.** Server list shows "148d / 152d ago"
+last-activity because the seeded chat messages are old. Cosmetic; real venues
+would show real activity. Could refresh demo chat timestamps for App Store
+review so communities don't look dead. (Low priority.)
+
+---
+## Summary (as of 2026-11-29)
+**1 real bug found & fixed:** rate-limit response crashed auth (JSON parse) →
+now returns friendly message (backend deployed + frontend in next build).
+**App health:** solid across map, venue sheet, venue details, chat, profile,
+settings. No crashes, no broken layouts, no dead-ends found. The frontend fix
+needs **Build 112** to reach TestFlight.
