@@ -242,6 +242,11 @@ export const FEATURE_FLAGS = {
   FEED: false,
   STUDIO: false,
   TALENT: false,
+  // Challenges: join/progress/claim API is scaffolded, but no user action
+  // (check-in) drives progress yet, so a joined challenge can't advance.
+  // Hidden for v1 to keep the shipped surface functional; flip to true once
+  // the check-in handler increments challenge progress.
+  CHALLENGES: false,
 } as const;
 
 // Type exports for TypeScript

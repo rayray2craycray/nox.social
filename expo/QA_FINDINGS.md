@@ -145,3 +145,18 @@ confirmed by the failure screenshots:
 value: 8 hours of continuous use with zero stability issues — strong launch-
 confidence signal. Real bugs found this QA push remain the 3 fixed interactively
 (auth crash, map raw-error, Tickets heading).
+
+### Overnight review follow-up — Challenges hidden for v1 (2026-11-30)
+
+**🟠 FIXED — Challenges was empty + non-functional.** Baseline review of the
+overnight capture showed the Challenges screen empty (0 active/joined/available).
+Investigation: the join/progress/claim API is fully scaffolded, but the check-in
+handler (`POST /auth/me/checkin`) has zero challenge refs — nothing drives
+progress, so a joined challenge could never advance. Shipping an empty,
+non-functional feature is an App Store reviewer-rejection risk. **Decision (user):
+hide for v1.** Added `FEATURE_FLAGS.CHALLENGES = false` and gated the "View
+Challenges" quick link (same pattern as FEED/TALENT/STUDIO). Reversible once
+check-in→progress is wired post-launch.
+
+**🟡 Noted — brand-color drift.** Challenges/quick-link icons use cyan (#00d4ff)
+and the Sign Up button is purple, vs. the pink (#ff0080) brand. Cosmetic; deferred.

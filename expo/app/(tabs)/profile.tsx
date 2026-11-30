@@ -948,17 +948,19 @@ export default function ProfileScreen() {
         {/* Quick Links Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Quick Links</Text>
-          <TouchableOpacity
-            style={styles.quickLinkButton}
-            onPress={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-              router.push('/challenges');
-            }}
-          >
-            <Award size={20} color="#00d4ff" />
-            <Text style={styles.quickLinkText}>View Challenges</Text>
-            <ChevronRight size={20} color="#999" />
-          </TouchableOpacity>
+          {FEATURE_FLAGS.CHALLENGES && (
+            <TouchableOpacity
+              style={styles.quickLinkButton}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                router.push('/challenges');
+              }}
+            >
+              <Award size={20} color="#00d4ff" />
+              <Text style={styles.quickLinkText}>View Challenges</Text>
+              <ChevronRight size={20} color="#999" />
+            </TouchableOpacity>
+          )}
           <TouchableOpacity
             style={styles.quickLinkButton}
             onPress={() => {
