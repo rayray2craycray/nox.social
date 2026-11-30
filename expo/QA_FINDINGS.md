@@ -108,3 +108,17 @@ awkward — consider hiding the "Tickets" heading when there are no tiers.
 **⚙️ Test-flow (not app bugs):** j7 back-navigation after the event modal didn't
 land on profile for the My Night leg (My Night already verified populated in a
 prior pass).
+
+### Run 2026-11-29 (run 4) — untested surfaces (blocked by rate limit)
+
+**🟡 BUG · FIXED — map shows RAW error on load failure.** When the venue load
+fails (hit a 429 rate limit here, but same for any 5xx/network error), the map's
+error state rendered the raw axios string *"Request failed with status code
+429"* under "Unable to load venues". A real user sees a cryptic technical
+message. Fixed: `discovery.tsx` now maps errors to friendly text (429→"a lot of
+people are checking the map, try again in a moment", network→"check your
+connection", no-location→"turn on location", else generic). → next build.
+
+**⚙️ Rate limit reached** (429) from cumulative QA traffic — blocked j8/j9/j10
+from completing. The untested surfaces (venue full-details/vibe, followers/
+following, venue-manager mode) need a run after the 15-min window clears.

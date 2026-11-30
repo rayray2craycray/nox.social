@@ -1,0 +1,28 @@
+# PERSONA: picky planner — opens a venue's FULL details (vibe, hours, info).
+appId: social.nox
+---
+- launchApp: { clearState: true, permissions: { location: always } }
+- assertVisible: "Age Verification Required"
+- tapOn: { text: "Verify Age" }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 6000, optional: true }
+- tapOn: { text: "Verify Age", optional: true }
+- extendedWaitUntil: { visible: "Welcome Back", timeout: 12000 }
+- tapOn: { id: "signin-email" }
+- inputText: "appreview@nox.social"
+- tapOn: { id: "signin-password" }
+- inputText: "NoxReview2026!"
+- hideKeyboard
+- tapOn: { text: "Sign In" }
+- extendedWaitUntil: { visible: "Discover Venues", timeout: 40000 }
+- tapOn: { id: "view-mode-toggle" }
+- waitForAnimationToEnd: { timeout: 2500 }
+- tapOn: { point: "50%,30%" }
+- waitForAnimationToEnd: { timeout: 2500 }
+- scrollUntilVisible: { element: "View Full Details", direction: DOWN, timeout: 5000, optional: true }
+- tapOn: { text: "View Full Details", optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 01-full-details-top
+- scrollUntilVisible: { element: "Hours", direction: DOWN, timeout: 6000, optional: true }
+- takeScreenshot: 02-full-details-mid
+- scroll
+- takeScreenshot: 03-full-details-bottom

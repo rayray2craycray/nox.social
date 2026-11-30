@@ -232,11 +232,21 @@ export default function DiscoveryScreen() {
   }
 
   if (venuesError && !isLoadingVenues) {
+    // Translate raw errors (e.g. axios "Request failed with status code 429")
+    // into something a human understands.
+    const raw = String(venuesError);
+    const friendlyError = /429|too many/i.test(raw)
+      ? 'A lot of people are checking the map right now. Try again in a moment.'
+      : /network|connection|timeout|fetch/i.test(raw)
+      ? 'Check your connection and try again.'
+      : !locationPermission
+      ? 'Turn on location to see venues near you.'
+      : "Couldn't load venues right now. Try again.";
     return (
       <View style={styles.loadingContainer}>
         <MapPin size={48} color="#ff0080" />
         <Text style={styles.loadingText}>Unable to load venues</Text>
-        <Text style={styles.loadingSubtext}>{venuesError}</Text>
+        <Text style={styles.loadingSubtext}>{friendlyError}</Text>
         <TouchableOpacity
           style={styles.retryButton}
           onPress={() => {
